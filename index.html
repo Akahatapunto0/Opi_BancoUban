@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Encuesta — BANCO UBAN</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="viewport-bg">
+    <div class="opi-card">
+
+      <!-- logo y claim del banco -->
+      <header class="opi-header">
+        <div class="logo">
+          <img src="images/Logotipo.png" alt="Banco UBAN" class="logo-img" />
+        </div>
+        <span class="tagline">Tu banco de confianza</span>
+      </header>
+
+      <!-- saludo e invitación a contestar -->
+      <section class="opi-subheader">
+        <div class="subheader-text">
+          <span class="greeting">Hola</span>
+          <p class="subheader-desc">
+            Nos gustaría conocer su experiencia sobre el uso de nuestra banca
+            digital. No le llevará más de 1 minuto.
+          </p>
+        </div>
+      </section>
+
+      <!-- calificador NPS del 0 al 10 -->
+      <section class="opi-slider">
+
+        <!-- imágenes decorativas de fondo -->
+        <img src="images/bg_mobile1.png" alt="" class="slider-bg-img" aria-hidden="true" />
+        <img src="images/mobile.png" alt="" class="slider-mobile-img" aria-hidden="true" />
+        <img src="images/Rectangle 17.svg" alt="" class="nps-rect" aria-hidden="true" />
+
+        <div class="slider-left">
+          <h2 class="slider-question">En una escala de 0 a 10, ¿nos recomendaría?</h2>
+          <p class="slider-hint">Para evaluar deslice el control de abajo</p>
+          <div class="nps-value" id="npsValue" aria-live="polite">5</div>
+
+          <!-- barra deslizable: capa visual + input nativo invisible encima -->
+          <div class="range-wrapper" id="rangeWrapper">
+
+            <!-- parte visual: pista, fill azul y handle -->
+            <div class="cs-visual" aria-hidden="true">
+              <div class="cs-track">
+                <div class="cs-fill" id="csFill"></div>
+              </div>
+              <div class="handle" id="handle">
+                <div class="card-chip"></div>
+                <img src="images/LogoU.png" alt="" class="card-logo" />
+              </div>
+            </div>
+
+            <!-- input invisible que captura el movimiento del usuario -->
+            <input
+              type="range"
+              id="npsSlider"
+              class="nps-range"
+              min="0" max="10" value="5"
+              aria-label="Puntuación de recomendación del 0 al 10"
+            />
+          </div>
+
+          <div class="slider-labels">
+            <span class="label-badge">Probablemente no</span>
+            <span class="label-badge">Seguro que sí</span>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- calificador de selección: 4 opciones con foto -->
+      <section class="opi-selection">
+        <img src="images/rectangulo_calificador1.png" alt="" class="selection-bg-img selection-bg-left" aria-hidden="true" />
+        <img src="images/rectangulo_calificador2.png" alt="" class="selection-bg-img selection-bg-right" aria-hidden="true" />
+        <h2 class="selection-title">En general, ¿cómo le atendieron?</h2>
+        <div class="options-row" role="group" aria-label="Opciones de calificación">
+
+          <button class="option-btn" data-value="mal" aria-pressed="false">
+            <div class="option-rect"></div>
+            <div class="option-avatar">
+              <img src="images/imagen_mal.png" alt="Mal" />
+            </div>
+            <div class="option-text-box">
+              <span class="option-label">Mal</span>
+            </div>
+          </button>
+
+          <button class="option-btn" data-value="regular" aria-pressed="false">
+            <div class="option-rect"></div>
+            <div class="option-avatar">
+              <img src="images/imagen_regular.png" alt="Regular" />
+            </div>
+            <div class="option-text-box">
+              <span class="option-label">Regular</span>
+            </div>
+          </button>
+
+          <button class="option-btn" data-value="normal" aria-pressed="false">
+            <div class="option-rect"></div>
+            <div class="option-avatar">
+              <img src="images/imagen_normal.png" alt="Normal" />
+            </div>
+            <div class="option-text-box">
+              <span class="option-label">Normal</span>
+            </div>
+          </button>
+
+          <button class="option-btn" data-value="excelente" aria-pressed="false">
+            <div class="option-rect"></div>
+            <div class="option-avatar">
+              <img src="images/imagen_exelente.png" alt="Excelente" />
+            </div>
+            <div class="option-text-box">
+              <span class="option-label">Excelente</span>
+            </div>
+          </button>
+
+        </div>
+      </section>
+
+      <!-- campo de texto libre para comentarios -->
+      <section class="opi-freetext">
+        <img src="images/rectangulo18.png" alt="" class="freetext-bg-left" aria-hidden="true" />
+        <img src="images/rectangulo16.png" alt="" class="freetext-bg-right" aria-hidden="true" />
+        <h2 class="freetext-title">Por favor, especifique</h2>
+        <div class="freetext-row">
+          <input
+            type="text"
+            class="freetext-input"
+            placeholder="Test"
+            aria-label="Especifique su respuesta"
+            maxlength="300"
+          />
+          <div class="freetext-badge" aria-hidden="true">D</div>
+        </div>
+      </section>
+
+      <!-- botón para enviar la encuesta -->
+      <div class="opi-send">
+        <button class="btn-send" type="button" id="sendBtn">ENVIAR</button>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    /* slider NPS — actualiza el número, el fill y la posición del handle */
+    const slider  = document.getElementById('npsSlider');
+    const display = document.getElementById('npsValue');
+    const csFill  = document.getElementById('csFill');
+    const handle  = document.getElementById('handle');
+    const wrapper = document.getElementById('rangeWrapper');
+
+    function updateSlider(val) {
+      const pct = (val / 10) * 100;
+      csFill.style.width = pct + '%';
+      wrapper.style.setProperty('--fill', pct + '%');
+      display.textContent = val;
+      display.classList.remove('bounce');
+      void display.offsetWidth;
+      display.classList.add('bounce');
+    }
+
+    slider.addEventListener('input', () => updateSlider(slider.value));
+    updateSlider(slider.value);
+
+    /* tarjetas de selección — marca la opción elegida */
+    document.querySelectorAll('.option-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.option-btn').forEach(b => {
+          b.classList.remove('selected');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('selected');
+        btn.setAttribute('aria-pressed', 'true');
+      });
+    });
+
+    /* botón enviar — cambia a estado enviado al hacer clic */
+    document.getElementById('sendBtn').addEventListener('click', function () {
+      if (this.disabled) return;
+      this.textContent = '✓  ENVIADO';
+      this.classList.add('sent');
+      this.disabled = true;
+    });
+  </script>
+</body>
+</html>
